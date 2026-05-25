@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  /* Base Colors */
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #111827; /* gray-900 */
+  
+  /* Card */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  
+  /* Primary Action */
+  --primary: #111827;
+  --primary-foreground: #ffffff;
+  
+  /* Accent (Brand) */
+  --accent: #6366f1; /* indigo-500 */
+  --accent-foreground: #ffffff;
+  
+  /* Status */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+  
+  /* Borders */
+  --border: #e2e8f0; /* slate-200 */
+  --input: #e2e8f0;
+  
+  /* Radius */
+  --radius: 0.75rem; /* 12px (rounded-xl) */
+
+  /* Pink Theme Palette */
+  --brand-50: #FCF8F8;
+  --brand-100: #FBEFEF;
+  --brand-200: #F9DFDF;
+  --brand-400: #F5AFAF;
+}
+
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-400: var(--brand-400);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  
+  --radius-xl: var(--radius);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safari Input Fixes */
+input, textarea, select {
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 16px;
+}
+
+/* Utilities */
+.shadow-card {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}

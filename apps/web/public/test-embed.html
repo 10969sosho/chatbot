@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Chatbot Embed Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; line-height: 1.6; max-width: 800px; margin: 0 auto; }
+    code { background: #f4f4f5; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .card { border: 1px solid #e4e4e7; border-radius: 8px; padding: 24px; margin: 20px 0; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Local Chatbot Test</h1>
+  <p>Halaman ini untuk mengetes embed script secara lokal tanpa perlu deploy.</p>
+  
+  <div class="card">
+    <h3>Instruksi:</h3>
+    <ol>
+      <li>Pastikan server berjalan: <code>npm run dev</code></li>
+      <li>Pastikan Database & Redis (opsional) jalan via Docker.</li>
+      <li>Generate <strong>API Key</strong> di Dashboard localhost.</li>
+      <li>Edit file ini (<code>public/test-embed.html</code>) dan ganti <code>DATA-API-KEY</code> di bawah.</li>
+      <li>Refresh halaman ini.</li>
+    </ol>
+  </div>
+
+  <p>Status Chatbot: <span id="status">Menunggu script...</span></p>
+
+  <!-- EMBED SCRIPT START -->
+  <!-- Ganti data-api-key dengan key dari dashboard localhost -->
+  <script 
+    src="http://localhost:3000/embed/v1.js"
+    data-api-key="REPLACE_WITH_YOUR_LOCALHOST_API_KEY"
+    data-domain="localhost"
+    defer
+  ></script>
+  <!-- EMBED SCRIPT END -->
+
+  <script>
+    // Simple checker to see if script loaded
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        if (window.MyChatbot) {
+          document.getElementById('status').innerText = "✅ Script Loaded (Shadow DOM Active)";
+          document.getElementById('status').style.color = "green";
+          document.getElementById('status').style.fontWeight = "bold";
+        } else {
+          document.getElementById('status').innerText = "❌ Script Failed to Load (Check Console)";
+          document.getElementById('status').style.color = "red";
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

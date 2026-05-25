@@ -1,0 +1,12 @@
+node_modules/
+apps/*/node_modules/
+packages/*/node_modules/
+.next/
+apps/web/.next/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
